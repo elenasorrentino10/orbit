@@ -1,0 +1,245 @@
+{
+  "name": "orbit · review form",
+  "nodes": [
+    {
+      "id": "b1",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -280
+      ],
+      "parameters": {
+        "content": "## orbit · review form\n\nOpen **/form/orbit-review** to review this week's drafts.\n\nThe second page is built from orbit-core: one Approve/Skip choice and one editable message per person. Anything you do not approve is skipped.\n\nApproved messages appear at http://localhost:8000, ready to send by hand.",
+        "height": 260,
+        "width": 420
+      }
+    },
+    {
+      "id": "b2",
+      "name": "Review form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        60
+      ],
+      "parameters": {
+        "formTitle": "orbit · weekly review",
+        "formDescription": "Your drafts for this week are ready. Nothing is sent automatically: you approve, then you send.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Ready to review?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "path": "orbit-review",
+          "buttonLabel": "Open drafts",
+          "appendAttribution": false
+        }
+      },
+      "webhookId": "orbit-review-form"
+    },
+    {
+      "id": "b3",
+      "name": "Get latest digest",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        60
+      ],
+      "parameters": {
+        "url": "={{ ($env.ORBIT_CORE_URL || 'http://127.0.0.1:8000') + '/digests/latest' }}",
+        "options": {}
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "b4",
+      "name": "Anything to review?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        60
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c2",
+              "leftValue": "={{ $json.digest_id || '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b5",
+      "name": "Approve drafts",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        720,
+        -40
+      ],
+      "parameters": {
+        "defineForm": "json",
+        "jsonOutput": "={{ JSON.stringify($json.form_fields) }}",
+        "options": {
+          "formTitle": "={{ 'Drafts for the week of ' + $json.today }}",
+          "formDescription": "Approve or skip each message. You can edit the text before approving.",
+          "buttonLabel": "Save decisions"
+        }
+      },
+      "webhookId": "orbit-review-page"
+    },
+    {
+      "id": "b6",
+      "name": "Save decisions",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        -40
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.ORBIT_CORE_URL || 'http://127.0.0.1:8000') + '/digests/' + $('Get latest digest').item.json.digest_id + '/decisions' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ response: $json }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "b7",
+      "name": "Done",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        -40
+      ],
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Saved",
+        "completionMessage": "={{ $json.approved + ' approved, ' + $json.skipped + ' skipped. Open the outbox at http://localhost:8000 to copy and send them yourself.' }}"
+      },
+      "webhookId": "orbit-review-done"
+    },
+    {
+      "id": "b8",
+      "name": "Nothing to review",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        720,
+        160
+      ],
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Nothing to review",
+        "completionMessage": "There is no digest waiting. Run the weekly digest workflow first."
+      },
+      "webhookId": "orbit-review-empty"
+    }
+  ],
+  "connections": {
+    "Review form": {
+      "main": [
+        [
+          {
+            "node": "Get latest digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get latest digest": {
+      "main": [
+        [
+          {
+            "node": "Anything to review?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anything to review?": {
+      "main": [
+        [
+          {
+            "node": "Approve drafts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Nothing to review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approve drafts": {
+      "main": [
+        [
+          {
+            "node": "Save decisions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save decisions": {
+      "main": [
+        [
+          {
+            "node": "Done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "active": false,
+  "id": "orbitReviewForm0"
+}

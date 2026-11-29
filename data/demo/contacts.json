@@ -1,0 +1,242 @@
+[
+  {
+    "id": "c01",
+    "name": "Marta Galli",
+    "relation": "friend",
+    "language": "en",
+    "rhythm_days": 14,
+    "last_contact": "2026-11-08",
+    "birthday": "12-03",
+    "note": ""
+  },
+  {
+    "id": "c02",
+    "name": "Chiara Keller",
+    "relation": "friend",
+    "language": "it",
+    "rhythm_days": 21,
+    "last_contact": "2026-11-27",
+    "birthday": "02-29",
+    "note": "hai poi finito la mezza maratona"
+  },
+  {
+    "id": "c03",
+    "name": "Noah Galli",
+    "relation": "network",
+    "language": "en",
+    "rhythm_days": 90,
+    "last_contact": "2026-09-05",
+    "birthday": "10-12",
+    "note": ""
+  },
+  {
+    "id": "c04",
+    "name": "Clara Greco",
+    "relation": "network",
+    "language": "it",
+    "rhythm_days": 90,
+    "last_contact": "2026-04-01",
+    "birthday": "08-21",
+    "note": "com'è andato il trasloco a Torino"
+  },
+  {
+    "id": "c05",
+    "name": "Marco Galli",
+    "relation": "network",
+    "language": "it",
+    "rhythm_days": 90,
+    "last_contact": "2026-08-15",
+    "birthday": "12-25",
+    "note": "come va il nuovo lavoro"
+  },
+  {
+    "id": "c06",
+    "name": "Sara Riva",
+    "relation": "friend",
+    "language": "it",
+    "rhythm_days": 21,
+    "last_contact": "2026-11-17",
+    "birthday": null,
+    "note": "come va il nuovo lavoro"
+  },
+  {
+    "id": "c07",
+    "name": "Pietro Lombardi",
+    "relation": "family",
+    "language": "it",
+    "rhythm_days": 7,
+    "last_contact": "2026-11-15",
+    "birthday": "05-27",
+    "note": "hai poi finito la mezza maratona"
+  },
+  {
+    "id": "c08",
+    "name": "Luca Brown",
+    "relation": "network",
+    "language": "it",
+    "rhythm_days": 90,
+    "last_contact": "2026-10-03",
+    "birthday": "05-22",
+    "note": "hai poi finito la mezza maratona"
+  },
+  {
+    "id": "c09",
+    "name": "Andrea Riva",
+    "relation": "network",
+    "language": "it",
+    "rhythm_days": 90,
+    "last_contact": "2026-06-01",
+    "birthday": "07-13",
+    "note": "hai poi finito la mezza maratona"
+  },
+  {
+    "id": "c10",
+    "name": "Paolo Moretti",
+    "relation": "family",
+    "language": "en",
+    "rhythm_days": 7,
+    "last_contact": "2026-11-22",
+    "birthday": "10-28",
+    "note": "did you settle into the new flat"
+  },
+  {
+    "id": "c11",
+    "name": "Giulia Lombardi",
+    "relation": "friend",
+    "language": "en",
+    "rhythm_days": 21,
+    "last_contact": "2026-11-10",
+    "birthday": "03-05",
+    "note": ""
+  },
+  {
+    "id": "c12",
+    "name": "Anna Bassi",
+    "relation": "network",
+    "language": "it",
+    "rhythm_days": 60,
+    "last_contact": "2026-10-05",
+    "birthday": "12-14",
+    "note": ""
+  },
+  {
+    "id": "c13",
+    "name": "Irene Moretti",
+    "relation": "friend",
+    "language": "it",
+    "rhythm_days": 14,
+    "last_contact": "2026-11-23",
+    "birthday": "02-04",
+    "note": "hai poi finito la mezza maratona"
+  },
+  {
+    "id": "c14",
+    "name": "Emma Fontana",
+    "relation": "friend",
+    "language": "en",
+    "rhythm_days": 30,
+    "last_contact": "2026-11-29",
+    "birthday": "10-01",
+    "note": "how did the conference talk go"
+  },
+  {
+    "id": "c15",
+    "name": "Hugo Serra",
+    "relation": "network",
+    "language": "it",
+    "rhythm_days": 60,
+    "last_contact": "2026-07-14",
+    "birthday": "11-20",
+    "note": "come va il nuovo lavoro"
+  },
+  {
+    "id": "c16",
+    "name": "Elisa Moretti",
+    "relation": "network",
+    "language": "it",
+    "rhythm_days": 90,
+    "last_contact": "2026-09-28",
+    "birthday": null,
+    "note": "com'è andato l'esame"
+  },
+  {
+    "id": "c17",
+    "name": "Nico Conti",
+    "relation": "friend",
+    "language": "it",
+    "rhythm_days": 14,
+    "last_contact": "2026-11-24",
+    "birthday": "09-02",
+    "note": ""
+  },
+  {
+    "id": "c18",
+    "name": "Jonas Galli",
+    "relation": "family",
+    "language": "en",
+    "rhythm_days": 14,
+    "last_contact": "2026-11-21",
+    "birthday": null,
+    "note": ""
+  },
+  {
+    "id": "c19",
+    "name": "Lena Fontana",
+    "relation": "friend",
+    "language": "it",
+    "rhythm_days": 14,
+    "last_contact": "2026-11-07",
+    "birthday": "03-26",
+    "note": "come va il nuovo lavoro"
+  },
+  {
+    "id": "c20",
+    "name": "Matteo Martin",
+    "relation": "network",
+    "language": "it",
+    "rhythm_days": 90,
+    "last_contact": "2026-03-28",
+    "birthday": null,
+    "note": "hai poi finito la mezza maratona"
+  },
+  {
+    "id": "c21",
+    "name": "Tom Brown",
+    "relation": "network",
+    "language": "it",
+    "rhythm_days": 60,
+    "last_contact": "2026-10-29",
+    "birthday": "01-15",
+    "note": "com'è andato il trasloco a Torino"
+  },
+  {
+    "id": "c22",
+    "name": "Alice Testa",
+    "relation": "network",
+    "language": "it",
+    "rhythm_days": 60,
+    "last_contact": "2026-08-17",
+    "birthday": "06-27",
+    "note": "come va il nuovo lavoro"
+  },
+  {
+    "id": "c23",
+    "name": "Sofia Weber",
+    "relation": "family",
+    "language": "en",
+    "rhythm_days": 14,
+    "last_contact": "2026-11-26",
+    "birthday": "11-08",
+    "note": "how did the conference talk go"
+  },
+  {
+    "id": "c24",
+    "name": "Davide Weber",
+    "relation": "friend",
+    "language": "it",
+    "rhythm_days": 30,
+    "last_contact": "2026-11-08",
+    "birthday": "07-17",
+    "note": ""
+  }
+]

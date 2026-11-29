@@ -1,0 +1,40 @@
+# orbit: n8n (self-hosted, Community Edition) + orbit-core (Python).
+# Start with: docker compose up -d   then open http://localhost:5678
+services:
+  orbit-core:
+    build: .
+    environment:
+      ORBIT_TODAY: ${ORBIT_TODAY:-}
+    volumes:
+      - orbit-var:/app/var
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      retries: 10
+
+  n8n:
+    image: n8nio/n8n:2.48.8
+    depends_on:
+      orbit-core:
+        condition: service_healthy
+    environment:
+      ORBIT_CORE_URL: http://orbit-core:8000
+      N8N_PUBLIC_URL: ${N8N_PUBLIC_URL:-http://localhost:5678}
+      DISCORD_WEBHOOK_URL: ${DISCORD_WEBHOOK_URL:-}
+      # The workflows read the two variables above with $env.
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      GENERIC_TIMEZONE: ${TZ:-Europe/Rome}
+      TZ: ${TZ:-Europe/Rome}
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+    ports:
+      - "5678:5678"
+    volumes:
+      - n8n-data:/home/node/.n8n
+      - ./workflows:/workflows:ro
+
+volumes:
+  orbit-var:
+  n8n-data:

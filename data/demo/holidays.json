@@ -1,0 +1,36 @@
+[
+  {
+    "id": "christmas",
+    "date": "12-25",
+    "names": {
+      "it": "buon Natale",
+      "en": "merry Christmas"
+    },
+    "for_relations": [
+      "family",
+      "friend"
+    ]
+  },
+  {
+    "id": "new_year",
+    "date": "01-01",
+    "names": {
+      "it": "buon anno",
+      "en": "happy new year"
+    },
+    "for_relations": [
+      "family"
+    ]
+  },
+  {
+    "id": "ferragosto",
+    "date": "08-15",
+    "names": {
+      "it": "buon Ferragosto",
+      "en": "happy Ferragosto"
+    },
+    "for_relations": [
+      "family"
+    ]
+  }
+]

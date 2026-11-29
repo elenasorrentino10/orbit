@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: python -m pytest -q
+      - name: Workflow templates are valid JSON
+        run: for f in workflows/*.json; do python -m json.tool "$f" > /dev/null || exit 1; done
+
+  stack:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start n8n and orbit-core
+        run: docker compose up -d --build --wait
+        env:
+          ORBIT_TODAY: "2026-11-30"
+      - name: Wait for n8n
+        run: |
+          for i in $(seq 1 60); do
+            curl -fs http://localhost:5678/healthz && exit 0
+            sleep 2
+          done
+          docker compose logs n8n; exit 1
+      - name: Import the workflow templates into n8n
+        run: docker compose exec -T n8n n8n import:workflow --separate --input=/workflows
+      - name: n8n can reach orbit-core
+        run: docker compose exec -T n8n wget -qO- http://orbit-core:8000/health
+      - name: orbit-core builds a digest
+        run: curl -fs -X POST "http://localhost:8000/digests?today=2026-11-30" | python -c "import json,sys; d=json.load(sys.stdin); assert d['count'] > 0, d; print(d['summary'])"
+      - if: always()
+        run: docker compose logs
