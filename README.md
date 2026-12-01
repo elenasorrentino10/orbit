@@ -2,7 +2,7 @@
 
 **It drafts the follow-ups I would otherwise forget, like birthdays and friends I haven't called in months. I decide. Nothing is ever sent on its own.**
 
-![version: v0.1](https://img.shields.io/badge/version-v0.1-blue)) [![ci](https://github.com/elenasorrentino10/orbit/actions/workflows/ci.yml/badge.svg)](https://github.com/elenasorrentino10/orbit/actions/workflows/ci.yml) ![n8n](https://img.shields.io/badge/n8n-self--hosted-EA4B71) ![Python](https://img.shields.io/badge/Python-3.12-blue) ![data](https://img.shields.io/badge/data-synthetic-purple)
+![version: v0.1](https://img.shields.io/badge/version-v0.1-blue) [![ci](https://github.com/elenasorrentino10/orbit/actions/workflows/ci.yml/badge.svg)](https://github.com/elenasorrentino10/orbit/actions/workflows/ci.yml) ![n8n](https://img.shields.io/badge/n8n-self--hosted-EA4B71) ![Python](https://img.shields.io/badge/Python-3.12-blue) ![data](https://img.shields.io/badge/data-synthetic-purple)
 
 ![The weekly review form: one Approve/Skip choice and one editable draft per person](docs/img/review-form.png)
 
