@@ -27,15 +27,8 @@ jobs:
         run: docker compose up -d --build --wait
         env:
           ORBIT_TODAY: "2026-11-30"
-      - name: Wait for n8n
-        run: |
-          for i in $(seq 1 60); do
-            curl -fs http://localhost:5678/healthz && exit 0
-            sleep 2
-          done
-          docker compose logs n8n; exit 1
-      - name: Import the workflow templates into n8n
-        run: docker compose exec -T n8n n8n import:workflow --separate --input=/workflows
+      - name: Wait for n8n readiness, then import the workflow templates
+        run: sh scripts/import-workflows.sh
       - name: n8n can reach orbit-core
         run: docker compose exec -T n8n wget -qO- http://orbit-core:8000/health
       - name: orbit-core builds a digest

@@ -36,7 +36,7 @@ A workflow is a chain of boxes (n8n calls them *nodes*). orbit ships two, as fil
 3. Click **Save**.
 4. Repeat for `workflows/02-review-form.json`.
 
-> Shortcut: in the terminal, `docker compose exec n8n n8n import:workflow --separate --input=/workflows` imports both at once.
+> Shortcut: in the terminal, `sh scripts/import-workflows.sh` imports both at once. It first waits until n8n has finished setting up its database.
 
 ## 4. Turn on the review form
 

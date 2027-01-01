@@ -1,6 +1,6 @@
 up:
-	docker compose up -d --build
-	docker compose exec n8n n8n import:workflow --separate --input=/workflows
+	docker compose up -d --build --wait
+	sh scripts/import-workflows.sh
 	@echo "n8n: http://localhost:5678   outbox: http://localhost:8000"
 
 down:
