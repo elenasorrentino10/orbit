@@ -8,6 +8,36 @@
 
 > Every person in this repo is made up. The demo runs on synthetic contacts with a fixed date (30 Nov 2026), so you see the same week I did.
 
+## Key terms, one line each
+
+| Term | What it means here |
+|---|---|
+| **Human in the loop** | A person approves every action before it happens. In orbit nothing is sent automatically: you copy approved messages yourself. |
+| **n8n** | An open-source workflow automation tool: you connect steps (triggers, forms, HTTP calls) visually instead of writing code. |
+| **Workflow / node** | A workflow is one automated flow in n8n; each box in it is a node (a schedule, a form, an HTTP request). |
+| **Schedule trigger** | The node that starts a workflow at a set time (here, Monday 08:00). |
+| **Webhook** | A URL that receives a message from another service. orbit posts its summary to a Discord webhook, if you set one. |
+| **Wait node / form** | n8n pauses the workflow until someone answers a web form; that pause is where the human decides. |
+| **Contact rhythm** | How often *you* want to hear from a person (weekly, monthly, …). A contact is late when that interval has passed. |
+| **Digest** | The weekly list of what is due, capped at 8 items. |
+| **Outbox** | The local page where approved messages wait for you to send them by hand. |
+| **Template draft** | Text filled in from fixed sentences and your note, with no language model. |
+
+## What exists, what is partial, what is not claimed
+
+| Part | Status | Note |
+|---|---|---|
+| Rules for what is due (rhythms, birthdays, holidays, one message per person, max 8) | done | tested in Python, including Feb 29 and year wrap |
+| Template drafts in Italian and English | done | no LLM in v0.1 |
+| Two n8n workflows (weekly digest, review form) and the outbox | done | CI checks that n8n imports both and reaches orbit-core |
+| Discord summary | partial | tested against a local mock, not a real Discord server |
+| Click-through of the form | partial | tested by hand (the screenshots), not in CI |
+| Contact sync, tracking of what you sent | not built | contacts are a JSON file; "last contact" is edited by hand |
+| LLM drafts, read-only agent | planned | v0.2, see [Roadmap](#roadmap) |
+| Automatic sending | out of scope, by design | orbit drafts; you send |
+
+There are no performance metrics: orbit is a workflow tool, and v0.1 has not been measured on real use (how many follow-ups it saves, how often drafts are edited). The demo is one fixed week on synthetic contacts.
+
 ## How it works
 
 ```mermaid
@@ -46,6 +76,27 @@ flowchart LR
 The project is meant for people who don't program too. [`docs/no-code-guide.md`](docs/no-code-guide.md) walks through importing the templates, changing the schedule and adding Discord, step by step.
 
 Logic that can be quietly wrong lives in Python with tests. Timing and connections stay in n8n, where you can see them and change them. [`docs/no-code-vs-code.md`](docs/no-code-vs-code.md) explains where I drew the line and why.
+
+## Trade-offs
+
+| Choice | What it buys | What it costs |
+|---|---|---|
+| Nothing sent automatically | no embarrassing or wrong message can leave without you | one manual step every week |
+| Rules and dates in Python, timing and channels in n8n | the logic that can be quietly wrong is tested; the rest is editable without code | two systems to run and keep in step |
+| Templates instead of an LLM | free, predictable, no data leaves your machine | drafts are polite but generic |
+| Max 8 items, one message per person | the review takes minutes | some reminders wait a week |
+| Local only, no login on the form | simple to run | must not be exposed to the internet as it is |
+| n8n under the Sustainable Use License | mature, self-hostable workflow engine | not open source in the OSI sense; commercial use needs checking |
+
+<details>
+<summary><b>Why these design choices (deeper dive)</b></summary>
+
+- **Drafts, not actions.** Personal messages are high-stakes and low-volume: one wrong message costs more than the time saved. Keeping the human as the only sender is the right autonomy level for this task, and it makes v0.2's agent safe by construction (it can propose, not write).
+- **A clear line between no-code and code.** A step moves to Python when a bug would be quiet, when it has named edge cases, or when it is a rule rather than a connection. The full reasoning, step by step, is in [`docs/no-code-vs-code.md`](docs/no-code-vs-code.md).
+- **"Not answered" means "skipped".** The safe default in any approval flow is that silence never counts as consent; a test pins it.
+- **Relative lateness for sorting.** 14 days late on a weekly rhythm matters more than 30 days late on a quarterly one, so the digest ranks by lateness relative to each person's rhythm.
+- **Synthetic contacts and a fixed date.** They make the demo and the tests reproducible and keep real people's data out of a public repo.
+</details>
 
 ## Run it
 
@@ -88,6 +139,24 @@ N8N_BLOCK_ENV_ACCESS_IN_NODE=false npx n8n@2.48.8 start
 - [ ] **v0.2** Career and Content modules, LLM drafts with checks on facts and length, a read-only agent (e.g. Hermes, self-hosted) that proposes but never writes
 - [ ] **v0.3** Money and Agenda modules
 - [ ] **v1.0** No-code guide tested with someone non-technical
+
+## How to cite
+
+If you reuse the Python core or the n8n workflow templates (for a talk, a report or a paper), please cite this repository. GitHub's **"Cite this repository"** button (from [`CITATION.cff`](CITATION.cff)) gives APA and BibTeX; the plain form is:
+
+> Sorrentino, E. (2026). *orbit* (Version 0.1.0) [Computer software]. https://github.com/elenasorrentino10/orbit
+
+```bibtex
+@software{sorrentino_orbit_2026,
+  author  = {Sorrentino, Elena},
+  title   = {orbit: weekly follow-up drafts with human approval, built on n8n and a tested Python core},
+  year    = {2026},
+  version = {0.1.0},
+  url     = {https://github.com/elenasorrentino10/orbit}
+}
+```
+
+The MIT licence already requires attribution: keep the copyright and licence notice when you reuse the code or the templates. n8n itself keeps its own licence (see below).
 
 ## License
 

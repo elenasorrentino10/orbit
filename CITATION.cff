@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "orbit: weekly follow-up drafts with human approval, built on n8n and a tested Python core"
+type: software
+authors:
+  - family-names: Sorrentino
+    given-names: Elena
+version: 0.1.0
+date-released: 2026-11-29
+repository-code: "https://github.com/elenasorrentino10/orbit"
+license: MIT
+abstract: >-
+  A weekly digest of personal follow-ups (overdue contacts, birthdays,
+  holidays) drafted from rules and templates in a tested Python core, and
+  reviewed in an n8n approval form. Nothing is sent automatically: approved
+  messages land in a local outbox and are sent by hand. Synthetic contacts only.
+  Code and workflow templates under MIT; n8n is distributed under its own
+  Sustainable Use License.
+keywords:
+  - n8n
+  - workflow automation
+  - human in the loop
+  - no-code
+  - Python
+  - FastAPI
