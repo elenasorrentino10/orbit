@@ -4,11 +4,13 @@
 
 ![version: v0.1](https://img.shields.io/badge/version-v0.1-blue) [![ci](https://github.com/elenasorrentino10/orbit/actions/workflows/ci.yml/badge.svg)](https://github.com/elenasorrentino10/orbit/actions/workflows/ci.yml) ![n8n](https://img.shields.io/badge/n8n-self--hosted-EA4B71) ![Python](https://img.shields.io/badge/Python-3.12-blue) ![data](https://img.shields.io/badge/data-synthetic-purple)
 
-![The weekly review form: one Approve/Skip choice and one editable draft per person](docs/img/review-form.png)
+![The outbox after one weekly review: 8 drafts decided, 3 approved (one edited), 5 skipped, ready to send by hand](docs/img/outbox-crop.png)
+
+*The outbox after the demo week: of 8 drafts, 3 were approved (one edited first) and 5 skipped. orbit never sends them; you copy and send each one yourself.*
 
 > Every person in this repo is made up. The demo runs on synthetic contacts with a fixed date (30 Nov 2026), so you see the same week I did.
 
-## Key terms, one line each
+## Terms used here
 
 | Term | What it means here |
 |---|---|
@@ -65,11 +67,11 @@ flowchart LR
 
 4. **You decide.** Anything you don't approve is skipped, including an unanswered question. Approved messages land in the outbox at `http://localhost:8000`, and you copy and send them yourself.
 
+   <img src="docs/img/review-form-crop.png" width="430" alt="The review form: Approve/Skip and an editable draft for each person; the second draft was edited before approval">
+
 | The weekly digest in n8n | The review form in n8n |
 |---|---|
-| ![weekly digest workflow, all nodes green after a run](docs/img/n8n-weekly-digest.png) | ![review form workflow](docs/img/n8n-review-form.png) |
-
-![Outbox: three approved messages, one edited before approval](docs/img/outbox.png)
+| ![weekly digest workflow, all nodes green after a run](docs/img/n8n-weekly-digest-crop.png) | ![review form workflow](docs/img/n8n-review-form-crop.png) |
 
 ## No-code and code
 
