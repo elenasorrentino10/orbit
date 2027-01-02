@@ -146,13 +146,13 @@ N8N_BLOCK_ENV_ACCESS_IN_NODE=false npx n8n@2.48.8 start
 
 If you reuse the Python core or the n8n workflow templates (for a talk, a report or a paper), please cite this repository. GitHub's **"Cite this repository"** button (from [`CITATION.cff`](CITATION.cff)) gives APA and BibTeX; the plain form is:
 
-> Sorrentino, E. (2026). *orbit* (Version 0.1.0) [Computer software]. https://github.com/elenasorrentino10/orbit
+> Sorrentino, E. (2027). *orbit* (Version 0.1.0) [Computer software]. https://github.com/elenasorrentino10/orbit
 
 ```bibtex
-@software{sorrentino_orbit_2026,
+@software{sorrentino_orbit_2027,
   author  = {Sorrentino, Elena},
   title   = {orbit: weekly follow-up drafts with human approval, built on n8n and a tested Python core},
-  year    = {2026},
+  year    = {2027},
   version = {0.1.0},
   url     = {https://github.com/elenasorrentino10/orbit}
 }
